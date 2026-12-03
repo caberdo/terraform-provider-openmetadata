@@ -50,7 +50,7 @@ passed to the images and to `OPENMETADATA_EXPECT_VERSION`.
 
 ```bash
 make testacc-docker                          # newest version in the file
-make testacc-docker OPENMETADATA_VERSION=2.0.8
+make testacc-docker OPENMETADATA_VERSION=2.0.10
 make testacc-matrix                          # every version in the file
 make testacc-docker COMPOSE=podman-compose   # Podman
 make testacc-down                            # remove the stack and volumes

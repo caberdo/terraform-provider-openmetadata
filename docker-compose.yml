@@ -80,7 +80,7 @@ services:
 
   # One-shot schema migration. The server refuses to start until this exits 0.
   migrate:
-    image: docker.getcollate.io/openmetadata/server:${OPENMETADATA_VERSION:-2.0.9}
+    image: docker.getcollate.io/openmetadata/server:${OPENMETADATA_VERSION:-2.1.1}
     command: ["./bootstrap/openmetadata-ops.sh", "migrate"]
     environment: *openmetadata-environment
     depends_on:
@@ -90,7 +90,7 @@ services:
         condition: service_healthy
 
   openmetadata-server:
-    image: docker.getcollate.io/openmetadata/server:${OPENMETADATA_VERSION:-2.0.9}
+    image: docker.getcollate.io/openmetadata/server:${OPENMETADATA_VERSION:-2.1.1}
     environment: *openmetadata-environment
     ports:
       - "8585:8585"
@@ -122,7 +122,7 @@ services:
       OPENMETADATA_HOST: http://openmetadata-server:8585
       OPENMETADATA_USERNAME: admin@open-metadata.org
       OPENMETADATA_PASSWORD: admin
-      OPENMETADATA_EXPECT_VERSION: ${OPENMETADATA_VERSION:-2.0.9}
+      OPENMETADATA_EXPECT_VERSION: ${OPENMETADATA_VERSION:-2.1.1}
     command:
       - bash
       - -c

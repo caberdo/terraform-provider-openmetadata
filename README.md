@@ -87,7 +87,7 @@ during `terraform validate` or `terraform plan`; the login exchange happens on t
 | | |
 |---|---|
 | Terraform | 1.9 or later (plugin protocol 6.0); also available for [OpenTofu](https://search.opentofu.org/provider/caberdo/openmetadata) |
-| OpenMetadata | **1.13** or later. The acceptance window lives in [`.github/openmetadata-versions.txt`](.github/openmetadata-versions.txt) — currently `1.13.6`, `2.0.5`, `2.0.6`, `2.0.7`, `2.0.8` and `2.0.9` |
+| OpenMetadata | **1.13** or later. The acceptance window lives in [`.github/openmetadata-versions.txt`](.github/openmetadata-versions.txt) — currently `1.13.6`, `1.13.7`, `2.0.10`, `2.1.0` and `2.1.1` |
 | Go (to build from source) | 1.27.4 |
 
 ### Supported OpenMetadata versions
@@ -98,11 +98,11 @@ during `terraform validate` or `terraform plan`; the login exchange happens on t
   needs is missing.
 - [`.github/openmetadata-versions.txt`](.github/openmetadata-versions.txt) is the single source of
   truth for the CI matrix and `make testacc-matrix`. It starts at the declared floor and lists the
-  last stable releases — currently `1.13.6`, `2.0.5`, `2.0.6`, `2.0.7`, `2.0.8` and `2.0.9`.
+  last stable releases — currently `1.13.6`, `1.13.7`, `2.0.10`, `2.1.0` and `2.1.1`.
   A pull request runs the floor and the newest release; `main` and the merge queue run the whole
   window. A weekly workflow opens an issue when the window goes stale.
 - A plain `make testacc-docker` runs the newest version in the file; set
-  `OPENMETADATA_VERSION=2.0.8` to pin another one for a single run.
+  `OPENMETADATA_VERSION=2.0.10` to pin another one for a single run.
 - The acceptance precheck compares the server's `/system/version` with the selected version before
   running, so a stale image fails at the precheck rather than in a confusing capability error.
 
