@@ -6,6 +6,25 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 
+## [0.3.0] - 2026-12-04
+
+IMPROVEMENTS:
+- The acceptance window in `.github/openmetadata-versions.txt` now tracks the current stable
+  releases — `1.13.6`, `1.13.7`, `2.0.10`, `2.1.0` and `2.1.1` — and `make testacc-matrix` runs
+  the same matrix locally that CI runs. `make testacc-docker` still runs one version, the newest by
+  default, and accepts `OPENMETADATA_VERSION` to select another.
+
+BUG FIXES:
+- `openmetadata_ingestion_pipeline` and the matching data source now work against OpenMetadata 2.0,
+  which returns `pipelineStatuses` as an array. The provider ignores that field when decoding a
+  pipeline, so create, read, update, import and lookups all succeed on 1.13 and 2.0.
+
+CHORES:
+- The CI, release and coverage tooling moves to `caberdo/terraform-provider-kit` at `v0.17.0`. Its
+  weekly maintenance check no longer asks the supported-versions matrix for stable releases below
+  the declared support floor, so a young support window no longer produces a version-matrix issue
+  that cannot be fixed without testing releases the provider does not support.
+
 ## [0.2.0] - 2026-11-17
 
 CHORES:
