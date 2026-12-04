@@ -56,7 +56,7 @@ terraform {
   required_providers {
     openmetadata = {
       source  = "caberdo/openmetadata"
-      version = "~> 0.2"
+      version = "~> 0.3"
     }
   }
 }
